@@ -1,0 +1,36 @@
+name = "callout"
+main = "worker/src/index.ts"
+compatibility_date = "2025-06-01"
+
+# The built React app. Only /api/* and /twilio/* hit the Worker; everything else
+# is served straight from the assets, with single-page-app fallback.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/twilio/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "callout"
+# Run `npx wrangler d1 create callout`, then paste the printed id here.
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "worker/migrations"
+
+# Follow-up texts (24h / 72h) are sent by this scheduled job.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
+
+# Secrets are NOT stored here. Set them with `npx wrangler secret put NAME`
+# (or in .dev.vars for local development). See docs/SETUP.md.
+#   SESSION_SECRET          long random string used to sign login cookies
+#   TWILIO_ACCOUNT_SID
+#   TWILIO_AUTH_TOKEN
+#   TWILIO_PHONE_NUMBER     the number texts are sent from, e.g. +14075551234
+#   TWILIO_MESSAGING_SERVICE_SID   (optional, recommended once A2P is registered)
+#   FRONT_DESK_NUMBER       (optional) real office line to ring first, e.g. +14075158500
+#   STAFF_ALERT_NUMBER      (optional) mobile that gets text alerts for new leads
+#   PUBLIC_BASE_URL         (optional) https://your-domain, if behind a proxy

@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ENAMEL — Dental Practice Design System
+   Aesthetic: Light Skeuomorphism / Frosted-Touch 2026
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 204 43% 99%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 186 94% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 204 30% 95%;
+    --muted-foreground: 215 16% 44%;
+    --accent: 186 60% 94%;
+    --accent-foreground: 186 90% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 25% 90%;
+    --input: 214 25% 88%;
+    --ring: 186 94% 30%;
+    --radius: 0.65rem;
+
+    --sidebar-background: 200 30% 96%;
+    --sidebar-foreground: 210 30% 22%;
+    --sidebar-primary: 182 42% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 192 30% 91%;
+    --sidebar-accent-foreground: 182 42% 30%;
+    --sidebar-border: 200 20% 89%;
+    --sidebar-ring: 182 42% 42%;
+
+    --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --success: 160 84% 32%;
+    --success-foreground: 160 84% 97%;
+    --warning: 38 92% 40%;
+    --warning-foreground: 40 95% 96%;
+    --urgent: 0 72% 47%;
+    --urgent-foreground: 0 72% 97%;
+    --info: 205 90% 42%;
+    --info-foreground: 205 90% 97%;
+
+    --gradient-hero: radial-gradient(ellipse at 15% 0%, hsl(186 60% 92% / 0.8), transparent 55%), radial-gradient(ellipse at 90% 20%, hsl(205 70% 92% / 0.7), transparent 50%), hsl(204 43% 99%);
+    --shadow-elegant: 0 1px 2px hsl(222 47% 11% / 0.04), 0 8px 24px -12px hsl(186 90% 20% / 0.12);
+    --shadow-card: 0 1px 3px hsl(222 47% 11% / 0.05), 0 4px 12px -6px hsl(222 47% 11% / 0.06);
+    --shadow-lift: 0 4px 6px hsl(222 47% 11% / 0.04), 0 12px 28px -10px hsl(186 90% 20% / 0.18);
+  }
+
+  .dark {
+    --background: 215 35% 9%;
+    --foreground: 204 30% 96%;
+    --card: 215 32% 12%;
+    --card-foreground: 200 20% 92%;
+    --popover: 215 32% 12%;
+    --popover-foreground: 200 20% 92%;
+    --primary: 186 70% 45%;
+    --primary-foreground: 215 35% 9%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 182 35% 72%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 15% 60%;
+    --accent: 186 40% 20%;
+    --accent-foreground: 186 70% 88%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 20%;
+    --input: 215 25% 24%;
+    --ring: 186 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+}
+
+/* ============================================================
+   NEUMORPHIC UTILITY CLASSES
+   ============================================================ */
+@layer utilities {
+  .card-lift {
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-lift:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
+  .demo-chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider;
+    border-color: hsl(var(--warning) / 0.4);
+    background-color: hsl(var(--warning) / 0.1);
+    color: hsl(var(--warning));
+  }
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ring-pulse {
+  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.35); }
+  70% { box-shadow: 0 0 0 14px hsl(var(--primary) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+}
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(8deg); }
+  75% { transform: rotate(-8deg); }
+}
+@keyframes countdown-sweep {
+  from { stroke-dashoffset: 113; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+.animate-fade-in {
+  animation: fade-in 0.45s ease forwards;
+  opacity: 0;
+}
+.animate-scale-in {
+  animation: scale-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+.animate-bubble-in {
+  animation: bubble-in 0.3s ease forwards;
+  opacity: 0;
+}
+.animate-ring-pulse {
+  animation: ring-pulse 1.4s ease-out infinite;
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out infinite;
+}
+.animate-countdown {
+  animation: countdown-sweep 5s linear forwards;
+}
+
+.stagger-children > * {
+  animation: fade-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.30s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.54s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-bubble-in,
+  .animate-ring-pulse,
+  .animate-shake,
+  .animate-countdown {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+@layer base {
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(200 25% 78%);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: hsl(182 35% 62%); }
+  * { scrollbar-width: thin; scrollbar-color: hsl(200 25% 78%) transparent; }
+}
