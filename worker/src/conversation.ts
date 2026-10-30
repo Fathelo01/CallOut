@@ -20,6 +20,7 @@ export interface Services { env: Env; base: string }
 const DAY = 24 * 60 * 60 * 1000
 const REUSABLE_STATUSES: LeadStatus[] = ["new", "contacted", "responded", "pending-approval", "needs-staff"]
 const HANDOFF_STAGES = ["needs_staff", "urgent", "opted_out"]
+const CARRIER_STOP_WORDS = ["STOP", "STOPALL", "UNSUBSCRIBE", "CANCEL", "END", "QUIT"]
 
 // ── Sending ─────────────────────────────────────────────────────────────────
 
@@ -31,9 +32,11 @@ export interface SendOutcome { ok: boolean; error?: string }
  */
 export async function sendToLead(
   svc: Services, lead: LeadRow, sender: "ai" | "staff", text: string,
+  opts: { allowOptedOut?: boolean } = {},
 ): Promise<SendOutcome> {
   const { env } = svc
-  if (lead.opted_out || (await isOptedOut(env, lead.phone))) return { ok: false, error: "opted_out" }
+  // `allowOptedOut` is only for the one-time "you've been unsubscribed" confirmation.
+  if (!opts.allowOptedOut && (lead.opted_out || (await isOptedOut(env, lead.phone)))) return { ok: false, error: "opted_out" }
   try {
     const res = await sendSms(env, { to: lead.phone, body: text, statusCallback: svc.base ? `${svc.base}/twilio/sms-status` : undefined })
     await addMessage(env, lead.id, sender, text, { sid: res.sid, deliveryStatus: res.status })
@@ -217,7 +220,14 @@ export async function handleInboundSms(svc: Services, opts: { from: string; body
     }
   }
 
-  if (reply) await sendToLead(svc, (await getLeadRow(env, lead.id))!, "ai", reply)
+  if (reply) {
+    // Twilio answers its own STOP keywords with a confirmation; for anything else
+    // ("please stop texting me") we send the one confirmation ourselves.
+    const carrierHandles = CARRIER_STOP_WORDS.includes(opts.body.trim().toUpperCase())
+    if (!(result.optedOut && carrierHandles)) {
+      await sendToLead(svc, (await getLeadRow(env, lead.id))!, "ai", reply, { allowOptedOut: !!result.optedOut })
+    }
+  }
   if (result.urgent) await notifyStaff(svc, settings, "urgent", `URGENT text from ${lead.caller_name} — open Call now.`)
   else if (result.needsStaff) await notifyStaff(svc, settings, "handoff", `${lead.caller_name} needs a person to follow up.`)
 }

@@ -76,6 +76,9 @@ curl -X POST localhost:8080/twilio/voice -d CallSid=CA1 -d From=+14075550123    
 curl -X POST localhost:8080/twilio/sms -d MessageSid=SM1 -d From=+14075550123 -d Body=yes   # patient reply
 ```
 
+Or use the helper: `npm run simulate -- call` and `npm run simulate -- text "yes"`.
+Full walk-through, including testing with real Twilio through a tunnel: **[docs/LOCAL_TESTING.md](docs/LOCAL_TESTING.md)**.
+
 Other commands: `npm test` · `npm run typecheck` · `npm run dev:demo` · `npm run build:demo`.
 
 ## Going live

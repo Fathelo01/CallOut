@@ -16,6 +16,7 @@
     "db:migrate": "wrangler d1 migrations apply callout --local",
     "db:migrate:remote": "wrangler d1 migrations apply callout --remote",
     "staff:create": "node scripts/create-staff.mjs",
+    "simulate": "node scripts/simulate.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p worker/tsconfig.json",
     "lint": "eslint ."

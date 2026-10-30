@@ -171,6 +171,16 @@ describe("text conversation", () => {
     expect(await outbound()).toBe(sentSoFar)
   })
 
+  it("confirms a free-text opt-out once, then goes silent", async () => {
+    await missedCall("CA1")
+    await text("please stop texting me")
+    const bodies = (await rows<{ body: string }>("SELECT body FROM messages WHERE sender = 'ai' ORDER BY rowid")).map(m => m.body)
+    expect(bodies).toHaveLength(2)
+    expect(bodies[1]).toMatch(/opted out/i)
+    await text("hello?")
+    expect(await rows("SELECT * FROM messages WHERE sender = 'ai'")).toHaveLength(2)
+  })
+
   it("lets someone opt back in with START", async () => {
     await missedCall("CA1")
     await text("STOP")
