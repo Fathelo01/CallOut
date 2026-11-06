@@ -6,7 +6,6 @@ import { useEffect, useState } from "react"
 import { useDemoStore } from "@/store/demo-store"
 import { IS_LIVE } from "@/lib/mode"
 import { PhoneCall, PhoneMissed, MessageSquare, CheckCircle } from "lucide-react"
-import { cn } from "@/lib/utils"
 
 const RING_DURATION = 4000
 const SMS_DELAY = 5000

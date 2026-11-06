@@ -12,6 +12,7 @@ FRONT_DESK_NUMBER=
 STAFF_ALERT_NUMBER=
 
 # Local only: lets you test webhooks with curl without a Twilio signature.
+# Only honored for localhost requests; through a tunnel or a deployed address the signature is always checked.
 ALLOW_UNSIGNED_WEBHOOKS=true
 
 # Browser origins allowed to call the API while developing (the Vite dev server).

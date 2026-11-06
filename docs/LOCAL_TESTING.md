@@ -63,6 +63,7 @@ are both already installed on this Mac. Nothing is deployed and nothing is publi
    ```
    Change `ALLOW_UNSIGNED_WEBHOOKS=true` to `ALLOW_UNSIGNED_WEBHOOKS=false` so you test the real security check too.
    (The `simulate` commands in part A stop working while it is `false`; switch it back for those.)
+   (Even if it is left `true`, requests that arrive through the tunnel are still signature-checked; the setting only applies to `localhost`.)
 2. **Start the app:** `npm run dev`
 3. **Open the tunnel** to the Worker, in another terminal:
    ```bash

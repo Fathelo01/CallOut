@@ -1,8 +1,8 @@
 import { useMemo } from "react"
-import { useDemoStore, useMetrics } from "@/store/demo-store"
+import { useDemoStore } from "@/store/demo-store"
 import { IS_LIVE } from "@/lib/mode"
 import { formatDateShort } from "@/lib/slot-engine"
-import { FileBarChart, Mail, Download, TrendingUp, PhoneMissed, Users, CalendarCheck, DollarSign, Clock, AlertTriangle } from "lucide-react"
+import { FileBarChart, Mail, TrendingUp, PhoneMissed, Users, CalendarCheck, DollarSign, AlertTriangle } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -13,7 +13,6 @@ import { useState } from "react"
 
 export default function Reports() {
   const { calls, leads, appointments, settings, updateSettings } = useDemoStore()
-  const metrics = useMetrics()
   const [emailInput, setEmailInput] = useState(settings.ownerEmail || "")
 
   const hasEmail = !!settings.ownerEmail

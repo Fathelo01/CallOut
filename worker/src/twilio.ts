@@ -26,8 +26,16 @@ export async function computeSignature(authToken: string, url: string, params: R
   return btoa(s)
 }
 
+/** True for requests that can only come from this machine (or the reserved .test / .localhost names used in tests). */
+function isLocalRequest(request: Request): boolean {
+  const host = new URL(request.url).hostname
+  return host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host.endsWith(".localhost") || host.endsWith(".test")
+}
+
 export async function validateWebhook(env: Env, request: Request, params: Record<string, string>): Promise<boolean> {
-  if (env.ALLOW_UNSIGNED_WEBHOOKS === "true") return true
+  // Local development only: through a public tunnel or a deployed address the signature is always required,
+  // even if this flag is set by mistake.
+  if (env.ALLOW_UNSIGNED_WEBHOOKS === "true" && isLocalRequest(request)) return true
   if (!env.TWILIO_AUTH_TOKEN) return false
   const header = request.headers.get("x-twilio-signature")
   if (!header) return false

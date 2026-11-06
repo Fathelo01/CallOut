@@ -5,10 +5,10 @@ import { SERVICE_LABELS } from "@/lib/demo-types"
 import { formatDateShort, formatTime12, getOpenDays, getSlotsForDate, practiceNow } from "@/lib/slot-engine"
 import { IS_LIVE } from "@/lib/mode"
 import {
-  CalendarCheck, Clock, CheckCircle, XCircle, RotateCcw,
+  CheckCircle, XCircle, RotateCcw,
   ChevronDown, ChevronUp, CalendarDays, UserCheck,
 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -201,7 +201,7 @@ export default function Appointments() {
 }
 
 // ── Reschedule picker ────────────────────────────────────────────────────────
-function ReschedulePicker({ onSelect, onCancel, currentDate, currentTime }: {
+function ReschedulePicker({ onSelect, onCancel }: {
   onSelect: (date: string, time: string) => void
   onCancel: () => void
   currentDate: string

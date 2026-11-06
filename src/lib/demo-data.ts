@@ -5,7 +5,6 @@
 import { DemoLead, DemoAppointment, DemoCall, DemoSettings, DemoMessage, OFFICE_HOURS } from "./demo-types"
 import { toISODate } from "./slot-engine"
 
-function pad(n: number) { return String(n).padStart(2, "0") }
 function ts(offsetMs: number): number { return Date.now() - offsetMs }
 function mins(n: number) { return n * 60_000 }
 function hrs(n: number) { return n * 3_600_000 }

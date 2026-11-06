@@ -204,6 +204,19 @@ describe("webhook security", () => {
     expect(ok.status).toBe(200)
   })
 
+  it("ignores ALLOW_UNSIGNED_WEBHOOKS on a public address", async () => {
+    const body = new URLSearchParams({ CallSid: "CApub", From: PATIENT })
+    const publicRes = await worker.fetch(
+      new Request("https://abc.ngrok-free.dev/twilio/voice", { method: "POST", body }), env, ctx,
+    )
+    expect(publicRes.status).toBe(403)
+    const localRes = await worker.fetch(
+      new Request("http://localhost:8787/twilio/voice", { method: "POST", body }), env, ctx,
+    )
+    await Promise.all(pending)
+    expect(localRes.status).toBe(200)
+  })
+
   it("rejects everything when no auth token is configured", async () => {
     const strict: Env = { ...env, ALLOW_UNSIGNED_WEBHOOKS: undefined }
     expect((await call("/twilio/sms", { From: PATIENT, Body: "hi" }, strict)).status).toBe(403)
@@ -336,9 +349,28 @@ describe("follow-ups", () => {
     expect(await rows("SELECT * FROM messages WHERE sender = 'ai'")).toHaveLength(3)
   })
 
-  it("does not follow up with people who replied last or opted out", async () => {
+  // A moment well after `from` that falls inside 8am–8pm practice time, so the texting-hours rule
+  // is never what stops a follow-up (the result must not depend on when the tests run).
+  const duringTextingHours = (from: number, afterHours: number) => {
+    const hourAt = (ms: number) => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date(ms)))
+    let t = from + afterHours * 3_600_000
+    while (hourAt(t) < 10 || hourAt(t) > 16) t += 3_600_000
+    return t
+  }
+
+  it("does not follow up when the patient had the last word", async () => {
     await missedCall()
     await text("yes")
-    expect(await runFollowUps({ env, base: HOST }, Date.now() + 100 * 3_600_000)).toBe(0)
+    const last = (await rows<{ ts: number }>("SELECT MAX(timestamp) AS ts FROM messages"))[0].ts
+    await env.DB.prepare("INSERT INTO messages (id, lead_id, sender, body, timestamp) SELECT 'm-last', id, 'contact', 'let me think about it', ? FROM leads")
+      .bind(last + 1000).run()
+    expect(await runFollowUps({ env, base: HOST }, duringTextingHours(last, 100))).toBe(0)
+  })
+
+  it("does not follow up with people who opted out", async () => {
+    await missedCall()
+    await text("STOP")
+    const last = (await rows<{ ts: number }>("SELECT MAX(timestamp) AS ts FROM messages"))[0].ts
+    expect(await runFollowUps({ env, base: HOST }, duringTextingHours(last, 100))).toBe(0)
   })
 })

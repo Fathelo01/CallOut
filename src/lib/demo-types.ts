@@ -71,13 +71,6 @@ export const LEAD_STATUS_COLORS: Record<LeadStatus, { bg: string; text: string; 
   "needs-staff": { bg: "bg-urgent/10 text-urgent", text: "text-urgent", dot: "bg-urgent" },
 }
 
-export const APPOINTMENT_STATUS_LABELS: Record<AppointmentStatus, string> = {
-  scheduled: "Scheduled",
-  approved: "Approved",
-  cancelled: "Cancelled",
-  completed: "Completed",
-}
-
 export const CALL_STATUS_COLORS: Record<CallStatus, string> = {
   ringing: "bg-primary/10 text-primary",
   answered: "bg-success/10 text-success",
@@ -207,34 +200,6 @@ export interface DemoSettings {
   staffNotifyOnNewLead: boolean
   staffNotifyOnBooking: boolean
   staffNotifyOnUrgent: boolean
-}
-
-export interface SimulatedIntegration {
-  id: string
-  name: string
-  description: string
-  connected: boolean
-  icon: string // lucide icon name
-}
-
-export interface DashboardMetrics {
-  totalMissedCalls: number
-  totalContacted: number
-  conversationsStarted: number
-  appointmentsBooked: number
-  conversionRate: number
-  unansweredLeads: number
-  estimatedRevenue: number
-  avgResponseTimeSec: number
-  leadsNeedingStaff: number
-}
-
-export interface DailyChartPoint {
-  date: string
-  missedCalls: number
-  contacted: number
-  booked: number
-  revenue: number
 }
 
 // ── Persona definitions (fictional demo accounts) ────────────────────────────

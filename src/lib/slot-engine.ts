@@ -58,24 +58,6 @@ export function toISODate(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-/** Check if a given (practice-local) date/time falls inside office hours. */
-export function isWithinOfficeHours(date: Date, officeHours: OfficeHours = OFFICE_HOURS): boolean {
-  const hours = officeHours[date.getDay()]
-  if (!hours) return false
-  const [oh, om, ch, cm] = hours
-  const mins = date.getHours() * 60 + date.getMinutes()
-  return mins >= oh * 60 + om && mins < ch * 60 + cm
-}
-
-/** Get the next business day that has office hours. */
-export function nextOpenDay(from: Date, officeHours: OfficeHours = OFFICE_HOURS): Date {
-  const d = new Date(from)
-  d.setDate(d.getDate() + 1)
-  d.setHours(0, 0, 0, 0)
-  for (let i = 0; i < 14 && !officeHours[d.getDay()]; i++) d.setDate(d.getDate() + 1)
-  return d
-}
-
 export interface Slot {
   date: string
   time: string

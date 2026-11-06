@@ -4,11 +4,11 @@ import { useDemoStore } from "@/store/demo-store"
 import {
   SERVICE_LABELS, LEAD_STATUS_LABELS, LEAD_STATUS_COLORS, STAFF_LIST,
 } from "@/lib/demo-types"
-import { formatDateShort, getSlotsForDate, getOpenDays, practiceNow } from "@/lib/slot-engine"
+import { getSlotsForDate, getOpenDays, practiceNow } from "@/lib/slot-engine"
 import { IS_LIVE } from "@/lib/mode"
 import {
   ArrowLeft, Send, AlertTriangle, UserPlus, CalendarCheck,
-  XCircle, Ban, Clock, MessageSquare, Phone, Shield,
+  XCircle, Ban, Clock, MessageSquare,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -16,13 +16,12 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
 import { useOutletContext } from "react-router-dom"
 import type { Persona } from "@/lib/demo-types"
 
 export default function Conversations() {
   const { leadId } = useParams<{ leadId: string }>()
-  const { leads, sendContactMessage, sendStaffMessage, updateLeadStatus, assignStaff, markUrgent, optOut, markLost, cancelFollowUp, bookAppointment } = useDemoStore()
+  const { leads, sendContactMessage, sendStaffMessage, assignStaff, markUrgent, optOut, markLost, cancelFollowUp, bookAppointment } = useDemoStore()
   const { persona } = useOutletContext<{ persona: Persona }>()
   const [newMessage, setNewMessage] = useState("")
   const [noteText, setNoteText] = useState("")
@@ -305,7 +304,7 @@ export default function Conversations() {
 // ── Slot picker sub-component ────────────────────────────────────────────────
 // Note: getSlotsForDate, getOpenDays, useDemoStore are already imported above.
 
-function SlotPicker({ leadId, onBook, onCancel }: { leadId: string; onBook: (date: string, time: string) => void; onCancel: () => void }) {
+function SlotPicker({ onBook, onCancel }: { leadId: string; onBook: (date: string, time: string) => void; onCancel: () => void }) {
   const { appointments, settings } = useDemoStore()
   const now = practiceNow(settings.timezone)
   const days = getOpenDays(now, 5, settings.officeHours)

@@ -18,7 +18,7 @@ const STATUS_FILTERS = ["all", "new", "contacted", "responded", "pending-approva
 const SERVICE_FILTERS = ["all", "cleaning", "checkup", "whitening", "orthodontic-consult", "cosmetic-consult", "emergency"] as const
 
 export default function Dashboard() {
-  const { leads, appointments } = useDemoStore()
+  const { leads } = useDemoStore()
   const metrics = useMetrics()
   const dailyData = useDailyChart()
   const [statusFilter, setStatusFilter] = useState<string>("all")

@@ -19,6 +19,7 @@ import { baseUrl, formatPhone, json, jsonError, normalizePhone } from "./util"
 
 const LEAD_STATUSES: LeadStatus[] = ["new", "contacted", "responded", "pending-approval", "booked", "lost", "needs-staff"]
 const MANAGERS: PersonaRole[] = ["owner", "manager"]
+const MAX_NOTES_CHARS = 20_000
 
 async function body<T = Record<string, unknown>>(request: Request): Promise<T> {
   try { return (await request.json()) as T } catch { return {} as T }
@@ -159,6 +160,7 @@ export async function handleApi(request: Request, path: string, env: Env): Promi
       const { note } = await body<{ note?: string }>(request)
       const text = str(note, 2000)
       if (!text) return jsonError(400, "Note is empty or too long")
+      if (lead.notes.length + text.length > MAX_NOTES_CHARS) return jsonError(400, "This lead's notes are full")
       await updateLead(env, lead.id, { notes: lead.notes ? `${lead.notes}\n${text}` : text })
       await audit(env, user, "lead.note", lead.id)
       return json({ ok: true })

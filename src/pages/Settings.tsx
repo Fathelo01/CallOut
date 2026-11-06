@@ -2,11 +2,11 @@ import { useEffect, useState } from "react"
 import { useDemoStore } from "@/store/demo-store"
 import { IS_LIVE } from "@/lib/mode"
 import { api } from "@/lib/api"
-import { SERVICE_LABELS, DAY_NAMES } from "@/lib/demo-types"
+import { DAY_NAMES } from "@/lib/demo-types"
 import { toast } from "@/components/ui/sonner"
 import {
-  Settings as SettingsIcon, Clock, DollarSign, MessageSquare,
-  AlertTriangle, Mail, Bell, Link2, Palette, Shield, Copy, CheckCircle2, CircleDashed,
+  Clock, DollarSign, MessageSquare,
+  AlertTriangle, Bell, Link2, Palette, Shield, Copy, CheckCircle2, CircleDashed,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
