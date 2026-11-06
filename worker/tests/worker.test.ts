@@ -324,6 +324,18 @@ describe("staff API", () => {
     await missedCall()
     expect((await rows<{ body: string }>("SELECT body FROM messages"))[0].body).toMatch(/Lake Baldwin Dental/)
   })
+
+  it("lets a signed-in user change their own display name", async () => {
+    await addStaff("desk@test.com", "receptionist")
+    const { cookie } = await login("desk@test.com")
+    expect((await api("PATCH", "/api/auth/me", cookie, { name: "   " })).status).toBe(400)
+    expect((await api("PATCH", "/api/auth/me", cookie, { name: "x".repeat(81) })).status).toBe(400)
+    const res = await api("PATCH", "/api/auth/me", cookie, { name: "Dr. Smith" })
+    expect(res.status).toBe(200)
+    expect(((await res.json()) as any).user.name).toBe("Dr. Smith")
+    expect(((await (await api("GET", "/api/auth/me", cookie)).json()) as any).user.name).toBe("Dr. Smith")
+    expect((await api("PATCH", "/api/auth/me", "", { name: "Nobody" })).status).toBe(401)
+  })
 })
 
 describe("follow-ups", () => {

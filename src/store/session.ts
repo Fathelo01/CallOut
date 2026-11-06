@@ -9,6 +9,7 @@ interface SessionState {
   load: () => Promise<void>
   login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
+  rename: (name: string) => Promise<void>
   expire: () => void
 }
 
@@ -33,6 +34,11 @@ export const useSession = create<SessionState>((set) => ({
 
   async logout() {
     try { await api("POST", "/api/auth/logout") } finally { set({ user: null, status: "anon" }) }
+  },
+
+  async rename(name) {
+    const { user } = await api<{ user: StaffUser }>("PATCH", "/api/auth/me", { name })
+    set({ user })
   },
 
   expire() {

@@ -2,11 +2,12 @@ import { useEffect, useState } from "react"
 import { useDemoStore } from "@/store/demo-store"
 import { IS_LIVE } from "@/lib/mode"
 import { api } from "@/lib/api"
+import { useSession } from "@/store/session"
 import { DAY_NAMES } from "@/lib/demo-types"
 import { toast } from "@/components/ui/sonner"
 import {
   Clock, DollarSign, MessageSquare,
-  AlertTriangle, Bell, Link2, Palette, Shield, Copy, CheckCircle2, CircleDashed,
+  AlertTriangle, Bell, Link2, Palette, Shield, Copy, CheckCircle2, CircleDashed, UserRound,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -73,6 +74,44 @@ interface ConnectionStatus {
   frontDeskConfigured: boolean
   staffAlertConfigured: boolean
   webhooks: { voice: string; sms: string }
+}
+
+function ProfileCard() {
+  const user = useSession(s => s.user)
+  const rename = useSession(s => s.rename)
+  const [name, setName] = useState(user?.name ?? "")
+  const [busy, setBusy] = useState(false)
+  const unchanged = name.trim() === (user?.name ?? "")
+
+  async function save() {
+    setBusy(true)
+    try {
+      await rename(name)
+      toast.success("Name updated.")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not update your name")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Card className="animate-fade-up">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-sm"><UserRound className="h-4 w-4" /> Your name</CardTitle>
+        <CardDescription>Shown in the sidebar and on appointments you approve. For example "Dr. Smith".</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={e => { e.preventDefault(); if (!unchanged && name.trim()) void save() }} className="flex flex-col gap-2 sm:flex-row sm:items-end">
+          <div className="space-y-1 sm:max-w-xs sm:flex-1">
+            <Label htmlFor="profile-name" className="text-xs">Name</Label>
+            <Input id="profile-name" value={name} maxLength={80} onChange={e => setName(e.target.value)} className="text-base md:text-sm" />
+          </div>
+          <Button type="submit" disabled={busy || unchanged || !name.trim()}>{busy ? "Saving…" : "Save name"}</Button>
+        </form>
+      </CardContent>
+    </Card>
+  )
 }
 
 function ConnectionCard() {
@@ -159,6 +198,8 @@ export default function Settings() {
         <h1 className="font-display text-2xl font-bold text-foreground">Settings</h1>
         <p className="text-sm text-muted-foreground">{IS_LIVE ? "Your practice, hours, messages and phone connection" : "Configure the demo simulation"}</p>
       </div>
+
+      {IS_LIVE && <ProfileCard />}
 
       {/* Practice */}
       <Card className="animate-fade-up">

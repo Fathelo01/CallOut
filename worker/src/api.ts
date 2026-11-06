@@ -78,6 +78,17 @@ export async function handleApi(request: Request, path: string, env: Env): Promi
 
   if (path === "/api/auth/me" && method === "GET") return json({ user })
 
+  // Anyone signed in can change the name shown for their own account (sidebar, approvals).
+  if (path === "/api/auth/me" && method === "PATCH") {
+    const { name } = await body<{ name?: unknown }>(request)
+    const next = str(name, 80)
+    if (!next) return jsonError(400, "Enter a name (up to 80 characters)")
+    await env.DB.prepare("UPDATE staff SET name = ? WHERE id = ?").bind(next, user.id).run()
+    const updated: StaffUser = { ...user, name: next }
+    await audit(env, updated, "profile.rename", user.name)
+    return json({ user: updated })
+  }
+
   // ── Dashboard state ───────────────────────────────────────────────────────
   if (path === "/api/state" && method === "GET") {
     const version = `${user.role[0]}-${await stateVersion(env)}`
